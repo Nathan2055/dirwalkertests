@@ -1,6 +1,7 @@
 use anyhow::{Context, Result, bail};
 use rustix::fs::{FileType, Mode, OFlags, lstat, open};
 use rustix::io::{Errno, retry_on_intr};
+use std::ffi::OsStr;
 use std::{
     env::args_os,
     ffi::OsString,
@@ -143,5 +144,31 @@ fn check_if_dir(path: &Path) -> Result<()> {
                 bail!("Failed to access path {}", path.display());
             }
         }
+    }
+}
+
+enum PathPart {
+    RootDir,
+    NormalDir(Box<OsStr>),
+    WindowsPrefix(Box<OsStr>),
+}
+
+fn comp_to_part(orig: Component) -> PathPart {
+    match orig {
+        Component::Prefix(prefix_component) => {
+            PathPart::WindowsPrefix(prefix_component.as_os_str().to_os_string().into_boxed_os_str())
+        },
+        Component::RootDir => {
+            PathPart::RootDir
+        },
+        Component::CurDir => {
+            unreachable!()
+        },
+        Component::ParentDir => {
+            unreachable!()
+        },
+        Component::Normal(normal_component) => {
+            PathPart::NormalDir(normal_component.to_os_string().into_boxed_os_str())
+        },
     }
 }
