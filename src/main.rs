@@ -99,23 +99,29 @@ fn main() -> Result<()> {
 
     println!();
 
+    // size == 24
     let size_arc_vec = std::mem::size_of::<Vec<u8>>();
     println!("size_arc_vec: {}", size_arc_vec);
 
+    // size == 8
     let size_arc_box = std::mem::size_of::<Box<u8>>();
     println!("size_arc_box: {}", size_arc_box);
 
+    // size == 16
     let size_arc_box_slice = std::mem::size_of::<Box<[u8]>>();
     println!("size_arc_box_slice: {}", size_arc_box_slice);
 
+    // size == 8
     let size_arc_array_8 = std::mem::size_of::<[u8; 8]>();
     println!("size_arc_array_8: {}", size_arc_array_8);
 
     println!();
 
+    // size == 24
     let size_arc_minivec = std::mem::size_of::<MiniVec>();
     println!("size_arc_minivec: {}", size_arc_minivec);
 
+    // size == 16
     let size_arc_minivec2 = std::mem::size_of::<MiniVec2>();
     println!("size_arc_minivec2: {}", size_arc_minivec2);
 
@@ -162,12 +168,15 @@ fn main() -> Result<()> {
     let size_tinyvec_12 = std::mem::size_of::<TinyVec<[u8; 12]>>();
     println!("size_tinyvec_12: {}", size_tinyvec_12);
 
+    // size == 24
     let size_tinyvec_13 = std::mem::size_of::<TinyVec<[u8; 13]>>();
     println!("size_tinyvec_13: {}", size_tinyvec_13);
 
+    // size == 24
     let size_tinyvec_14 = std::mem::size_of::<TinyVec<[u8; 14]>>();
     println!("size_tinyvec_14: {}", size_tinyvec_14);
 
+    // size == 32
     let size_tinyvec_15 = std::mem::size_of::<TinyVec<[u8; 15]>>();
     println!("size_tinyvec_15: {}", size_tinyvec_15);
 
