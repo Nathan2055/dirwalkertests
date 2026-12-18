@@ -3,6 +3,13 @@ name = "dirwalkertests"
 version = "0.1.0"
 edition = "2024"
 
+# -C opt-level=3 -C debuginfo=0 -C strip="symbols" -C lto=true -C codegen-units=1
+[profile.release-lto]
+inherits = "release"
+strip = "symbols"
+lto = true
+codegen-units = 1
+
 [dependencies]
 anyhow = "1.0.104"
 ignore = "0.4.34"
