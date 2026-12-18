@@ -68,6 +68,22 @@ fn main() -> Result<()> {
 
     println!();
 
+    let size_arc_static = std::mem::size_of::<Arc<OsStr>>();
+    println!("size_arc_static: {}", size_arc_static);
+    let size_arc_ref_static = std::mem::size_of::<&Arc<OsStr>>();
+    println!("size_arc_ref_static: {}", size_arc_ref_static);
+    let size_ref_static = std::mem::size_of::<&OsStr>();
+    println!("size_ref_static: {}", size_ref_static);
+
+    let size_arc = std::mem::size_of_val(&new_ref);
+    println!("size_arc: {}", size_arc);
+    let size_ref = std::mem::size_of_val(&new_ref_ref);
+    println!("size_ref: {}", size_ref);
+    let size_ptr = std::mem::size_of_val(&new_ref_ref_ptr);
+    println!("size_ptr: {}", size_ptr);
+
+    println!();
+
     println!("Hello, world!");
 
     println!();
