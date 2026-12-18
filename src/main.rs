@@ -1,14 +1,13 @@
 use anyhow::{Context, Result, bail};
 use rustix::fs::{FileType, Mode, OFlags, lstat, open};
 use rustix::io::{Errno, retry_on_intr};
-use std::ffi::OsStr;
 use std::{
+    collections::HashSet,
     env::args_os,
-    ffi::OsString,
+    ffi::{OsStr, OsString},
     path::{Component, Path, PathBuf},
+    sync::Arc,
 };
-use std::collections::HashSet;
-use std::sync::Arc;
 
 fn main() -> Result<()> {
     let mut intern_set: HashSet<Arc<OsStr>> = HashSet::new();
@@ -27,7 +26,9 @@ fn main() -> Result<()> {
     let initial_string_ref_ptr: *const OsStr = initial_string_ref;
     println!("Ref address: {}", initial_string_ref_ptr.addr());
 
-    let extracted_ref = intern_set.get(initial_string_ref).expect("Didn't extract Arc");
+    let extracted_ref = intern_set
+        .get(initial_string_ref)
+        .expect("Didn't extract Arc");
     let new_ref = Arc::clone(extracted_ref);
     println!("Arc strong count: {}", Arc::strong_count(&new_ref));
     println!("Arc weak count: {}", Arc::weak_count(&new_ref));
@@ -42,7 +43,7 @@ fn main() -> Result<()> {
 
     let initial_string_ref_ptr: *const OsStr = initial_string_ref;
     println!("Confirm ref address: {}", initial_string_ref_ptr.addr());
-    
+
     println!();
 
     println!("Hello, world!");
@@ -191,21 +192,22 @@ enum PathPart {
 
 fn comp_to_part(orig: Component) -> PathPart {
     match orig {
-        Component::Prefix(prefix_component) => {
-            PathPart::WindowsPrefix(prefix_component.as_os_str().to_os_string().into_boxed_os_str())
-        },
-        Component::RootDir => {
-            PathPart::RootDir
-        },
+        Component::Prefix(prefix_component) => PathPart::WindowsPrefix(
+            prefix_component
+                .as_os_str()
+                .to_os_string()
+                .into_boxed_os_str(),
+        ),
+        Component::RootDir => PathPart::RootDir,
         Component::CurDir => {
             unreachable!()
-        },
+        }
         Component::ParentDir => {
             unreachable!()
-        },
+        }
         Component::Normal(normal_component) => {
             PathPart::NormalDir(normal_component.to_os_string().into_boxed_os_str())
-        },
+        }
     }
 }
 
