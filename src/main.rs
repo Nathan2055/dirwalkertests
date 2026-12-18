@@ -8,6 +8,8 @@ use std::{
     path::{Component, Path, PathBuf},
     sync::Arc,
 };
+use tinyvec::{ArrayVec, array_vec};
+use tinyvec::TinyVec;
 
 fn main() -> Result<()> {
     let mut intern_set: HashSet<Arc<OsStr>> = HashSet::new();
@@ -132,6 +134,48 @@ fn main() -> Result<()> {
 
     let size_arc_array_16 = std::mem::size_of::<[u8; 16]>();
     println!("size_arc_array_16: {}", size_arc_array_16);
+
+    println!();
+
+    /*
+    let some_ints: ArrayVec<[u8; 4]> = array_vec!([u8; 4] => 1, 2, 3);
+    */
+
+    let size_arrayvec = std::mem::size_of::<ArrayVec<[u8; 4]>>();
+    println!("size_arrayvec: {}", size_arrayvec);
+
+    let size_tinyvec = std::mem::size_of::<TinyVec<[u8; 4]>>();
+    println!("size_tinyvec: {}", size_tinyvec);
+
+    let size_tinyvec_8 = std::mem::size_of::<TinyVec<[u8; 8]>>();
+    println!("size_tinyvec_8: {}", size_tinyvec_8);
+
+    let size_tinyvec_9 = std::mem::size_of::<TinyVec<[u8; 9]>>();
+    println!("size_tinyvec_9: {}", size_tinyvec_9);
+
+    let size_tinyvec_10 = std::mem::size_of::<TinyVec<[u8; 10]>>();
+    println!("size_tinyvec_10: {}", size_tinyvec_10);
+
+    let size_tinyvec_11 = std::mem::size_of::<TinyVec<[u8; 11]>>();
+    println!("size_tinyvec_11: {}", size_tinyvec_11);
+
+    let size_tinyvec_12 = std::mem::size_of::<TinyVec<[u8; 12]>>();
+    println!("size_tinyvec_12: {}", size_tinyvec_12);
+
+    let size_tinyvec_13 = std::mem::size_of::<TinyVec<[u8; 13]>>();
+    println!("size_tinyvec_13: {}", size_tinyvec_13);
+
+    let size_tinyvec_14 = std::mem::size_of::<TinyVec<[u8; 14]>>();
+    println!("size_tinyvec_14: {}", size_tinyvec_14);
+
+    let size_tinyvec_15 = std::mem::size_of::<TinyVec<[u8; 15]>>();
+    println!("size_tinyvec_15: {}", size_tinyvec_15);
+
+    let size_tinyvec_16 = std::mem::size_of::<TinyVec<[u8; 16]>>();
+    println!("size_tinyvec_16: {}", size_tinyvec_16);
+
+    let size_tinyvec_17 = std::mem::size_of::<TinyVec<[u8; 17]>>();
+    println!("size_tinyvec_17: {}", size_tinyvec_17);
 
     println!();
 
