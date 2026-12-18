@@ -84,6 +84,57 @@ fn main() -> Result<()> {
 
     println!();
 
+    let size_arc_u8_static = std::mem::size_of::<Arc<u8>>();
+    println!("size_arc_u8_static: {}", size_arc_u8_static);
+
+    println!();
+
+    let size_arc_array_7 = std::mem::size_of::<[u8; 7]>();
+    println!("size_arc_array_7: {}", size_arc_array_7);
+
+    let size_arc_array_8 = std::mem::size_of::<[u8; 8]>();
+    println!("size_arc_array_8: {}", size_arc_array_8);
+
+    println!();
+
+    let size_arc_vec = std::mem::size_of::<Vec<u8>>();
+    println!("size_arc_vec: {}", size_arc_vec);
+
+    let size_arc_box = std::mem::size_of::<Box<u8>>();
+    println!("size_arc_box: {}", size_arc_box);
+
+    let size_arc_box_slice = std::mem::size_of::<Box<[u8]>>();
+    println!("size_arc_box_slice: {}", size_arc_box_slice);
+
+    let size_arc_array_8 = std::mem::size_of::<[u8; 8]>();
+    println!("size_arc_array_8: {}", size_arc_array_8);
+
+    println!();
+
+    let size_arc_minivec = std::mem::size_of::<MiniVec>();
+    println!("size_arc_minivec: {}", size_arc_minivec);
+
+    let size_arc_minivec2 = std::mem::size_of::<MiniVec2>();
+    println!("size_arc_minivec2: {}", size_arc_minivec2);
+
+    /*
+    let size_arc_minivec_inline = std::mem::size_of::<MiniVec::Inline>();
+    println!("size_arc_minivec_inline: {}", size_arc_minivec_inline);
+    */
+
+    println!();
+
+    let size_arc_array_7 = std::mem::size_of::<[u8; 7]>();
+    println!("size_arc_array_7: {}", size_arc_array_7);
+
+    let size_arc_array_8 = std::mem::size_of::<[u8; 8]>();
+    println!("size_arc_array_8: {}", size_arc_array_8);
+
+    let size_arc_array_16 = std::mem::size_of::<[u8; 16]>();
+    println!("size_arc_array_16: {}", size_arc_array_16);
+
+    println!();
+
     println!("Hello, world!");
 
     println!();
@@ -251,4 +302,14 @@ fn comp_to_part(orig: Component) -> PathPart {
 
 struct InternedPathParts {
     map: HashSet<Arc<OsStr>>,
+}
+
+pub enum MiniVec {
+    Inline([u8; 8]),
+    Heap(Vec<u8>),
+}
+
+pub enum MiniVec2 {
+    Inline([u8; 8]),
+    Heap(Box<[u8]>),
 }
