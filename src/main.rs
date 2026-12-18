@@ -7,8 +7,44 @@ use std::{
     ffi::OsString,
     path::{Component, Path, PathBuf},
 };
+use std::collections::HashSet;
+use std::sync::Arc;
 
 fn main() -> Result<()> {
+    let mut intern_set: HashSet<Arc<OsStr>> = HashSet::new();
+
+    let initial_string = OsString::from("Test string");
+    println!("Initial string: {}", initial_string.display());
+    let string_box: Box<OsStr> = OsString::from("Test string").into_boxed_os_str();
+    let string_arc: Arc<OsStr> = Arc::from(string_box);
+    println!("Arc string: {}", string_arc.display());
+
+    intern_set.insert(string_arc);
+
+    println!("Hash set: {intern_set:?}");
+
+    let initial_string_ref: &OsStr = initial_string.as_os_str();
+    let initial_string_ref_ptr: *const OsStr = initial_string_ref;
+    println!("Ref address: {}", initial_string_ref_ptr.addr());
+
+    let extracted_ref = intern_set.get(initial_string_ref).expect("Didn't extract Arc");
+    let new_ref = Arc::clone(extracted_ref);
+    println!("Arc strong count: {}", Arc::strong_count(&new_ref));
+    println!("Arc weak count: {}", Arc::weak_count(&new_ref));
+
+    let new_ref_ref = Arc::as_ref(&new_ref);
+    let new_ref_ref_ptr: *const OsStr = new_ref_ref;
+    println!("Arc address (AsRef): {}", new_ref_ref_ptr.addr());
+
+    let new_ref_ref_deref = &*new_ref;
+    let new_ref_ref_deref_ptr: *const OsStr = new_ref_ref_deref;
+    println!("Arc address (Deref): {}", new_ref_ref_deref_ptr.addr());
+
+    let initial_string_ref_ptr: *const OsStr = initial_string_ref;
+    println!("Confirm ref address: {}", initial_string_ref_ptr.addr());
+    
+    println!();
+
     println!("Hello, world!");
 
     println!();
@@ -171,4 +207,8 @@ fn comp_to_part(orig: Component) -> PathPart {
             PathPart::NormalDir(normal_component.to_os_string().into_boxed_os_str())
         },
     }
+}
+
+struct InternedPathParts {
+    map: HashSet<Arc<OsStr>>,
 }
