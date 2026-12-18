@@ -50,6 +50,24 @@ fn main() -> Result<()> {
 
     println!();
 
+    drop(intern_set);
+
+    println!("Arc strong count: {}", Arc::strong_count(&new_ref));
+    println!("Arc weak count: {}", Arc::weak_count(&new_ref));
+
+    let new_ref_ref = Arc::as_ref(&new_ref);
+    let new_ref_ref_ptr: *const OsStr = new_ref_ref;
+    println!("Arc address (AsRef): {}", new_ref_ref_ptr.addr());
+
+    let new_ref_ref_deref = &*new_ref;
+    let new_ref_ref_deref_ptr: *const OsStr = new_ref_ref_deref;
+    println!("Arc address (Deref): {}", new_ref_ref_deref_ptr.addr());
+
+    let initial_string_ref_ptr: *const OsStr = initial_string_ref;
+    println!("Confirm ref address: {}", initial_string_ref_ptr.addr());
+
+    println!();
+
     println!("Hello, world!");
 
     println!();
