@@ -18,6 +18,10 @@ fn main() -> Result<()> {
     let string_arc: Arc<OsStr> = Arc::from(string_box);
     println!("Arc string: {}", string_arc.display());
 
+    let string_arc_ref = Arc::as_ref(&string_arc);
+    let string_arc_ref_ptr: *const OsStr = string_arc_ref;
+    println!("Initial Arc address: {}", string_arc_ref_ptr.addr());
+
     intern_set.insert(string_arc);
 
     println!("Hash set: {intern_set:?}");
