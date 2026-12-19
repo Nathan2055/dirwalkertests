@@ -188,6 +188,46 @@ fn main() -> Result<()> {
 
     println!();
 
+    // size == 8
+    let size_arc = std::mem::size_of::<Arc<u8>>();
+    println!("size_arc: {}", size_arc);
+
+    // size == 8
+    let size_arc_vec = std::mem::size_of::<Arc<Vec<u8>>>();
+    println!("size_arc_vec: {}", size_arc_vec);
+
+    // size == 8
+    let size_arc_box = std::mem::size_of::<Arc<Box<u8>>>();
+    println!("size_arc_box: {}", size_arc_box);
+
+    // size == 8
+    let size_arc_box_slice = std::mem::size_of::<Arc<Box<[u8]>>>();
+    println!("size_arc_box_slice: {}", size_arc_box_slice);
+
+    // size == 16
+    let size_arc_slice = std::mem::size_of::<Arc<[u8]>>();
+    println!("size_arc_slice: {}", size_arc_slice);
+
+    // size == 16
+    let size_arc_str = std::mem::size_of::<Arc<str>>();
+    println!("size_arc_str: {}", size_arc_str);
+
+    // size == 8
+    let size_arc_box_str = std::mem::size_of::<Arc<Box<str>>>();
+    println!("size_arc_box_str: {}", size_arc_box_str);
+
+    println!();
+
+    // size == 8
+    let size_arc_tinyvec14 = std::mem::size_of::<Arc<TinyVec<[u8; 14]>>>();
+    println!("size_arc_tinyvec14: {}", size_arc_tinyvec14);
+
+    // size == 8
+    let size_arc_tinyvec15 = std::mem::size_of::<Arc<TinyVec<[u8; 15]>>>();
+    println!("size_arc_tinyvec15: {}", size_arc_tinyvec15);
+
+    println!();
+
     println!("Hello, world!");
 
     println!();
@@ -363,6 +403,11 @@ pub enum MiniVec {
 }
 
 pub enum MiniVec2 {
+    Inline([u8; 8]),
+    Heap(Box<[u8]>),
+}
+
+pub enum MiniVec3 {
     Inline([u8; 8]),
     Heap(Box<[u8]>),
 }
