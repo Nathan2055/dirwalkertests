@@ -8,8 +8,6 @@ use std::{
     path::{Component, Path, PathBuf},
     sync::Arc,
 };
-use tinyvec::{ArrayVec, array_vec};
-use tinyvec::TinyVec;
 
 fn main() -> Result<()> {
     println!("Hello, world!");
