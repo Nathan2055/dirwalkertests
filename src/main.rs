@@ -112,43 +112,29 @@ fn get_inode(path: &Path) -> Result<u64> {
 fn check_if_dir(path: &Path) -> Result<()> {
     let flags: OFlags = OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
     let mode: Mode = Mode::empty();
-
     loop {
         match open(path, flags, mode) {
             Ok(_) => return Ok(()),
             Err(Errno::INTR) => continue,
-            Err(_) => {
-                let file_type = loop {
-                    match lstat(path) {
-                        //Ok(md) => break FileType::from_raw_mode(md.st_mode),
-                        Ok(md) => {
-                            let file_type = FileType::from_raw_mode(md.st_mode);
-                            if file_type.is_dir() {
-                                bail!("Failed to read directory at path {}", path.display());
-                            } else if file_type.is_file() {
-                                bail!("Path {} is a file", path.display());
-                            } else if file_type.is_symlink() {
-                                bail!("Path {} is a symlink", path.display());
-                            } else {
-                                bail!("Failed to access path {}", path.display());
-                            }
+            Err(_) => loop {
+                match lstat(path) {
+                    Ok(md) => {
+                        let file_type = FileType::from_raw_mode(md.st_mode);
+                        if file_type.is_dir() {
+                            bail!("Failed to read directory at path {}", path.display());
+                        } else if file_type.is_file() {
+                            bail!("Path {} is a file", path.display());
+                        } else if file_type.is_symlink() {
+                            bail!("Path {} is a symlink", path.display());
+                        } else {
+                            bail!("Failed to access path {}", path.display());
                         }
-                        Err(Errno::INTR) => continue,
-                        Err(Errno::NOENT) => bail!("Path {} does not exist", path.display()),
-                        Err(_) => bail!("Failed to stat {}", path.display()),
                     }
-                };
-
-                if file_type.is_dir() {
-                    bail!("Failed to read directory at path {}", path.display());
-                } else if file_type.is_file() {
-                    bail!("Path {} is a file", path.display());
-                } else if file_type.is_symlink() {
-                    bail!("Path {} is a symlink", path.display());
-                } else {
-                    bail!("Failed to access path {}", path.display());
+                    Err(Errno::INTR) => continue,
+                    Err(Errno::NOENT) => bail!("Path {} does not exist", path.display()),
+                    Err(_) => bail!("Failed to stat {}", path.display()),
                 }
-            }
+            },
         }
     }
 }
