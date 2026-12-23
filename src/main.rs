@@ -118,25 +118,23 @@ fn check_if_dir(path: &Path) -> Result<()> {
             Ok(_) => return Ok(()),
             Err(Errno::INTR) => continue,
             Err(_) => {
-                let path_fmt = path.display();
-
                 let file_type = loop {
                     match lstat(path) {
                         Ok(md) => break FileType::from_raw_mode(md.st_mode),
                         Err(Errno::INTR) => continue,
-                        Err(Errno::NOENT) => bail!("Path {path_fmt} does not exist"),
-                        Err(_) => bail!("Failed to stat {path_fmt}"),
+                        Err(Errno::NOENT) => bail!("Path {} does not exist", path.display()),
+                        Err(_) => bail!("Failed to stat {}", path.display()),
                     }
                 };
 
                 if file_type.is_dir() {
-                    bail!("Failed to read directory at path {path_fmt}");
+                    bail!("Failed to read directory at path {}", path.display());
                 } else if file_type.is_file() {
-                    bail!("Path {path_fmt} is a file");
+                    bail!("Path {} is a file", path.display());
                 } else if file_type.is_symlink() {
-                    bail!("Path {path_fmt} is a symlink");
+                    bail!("Path {} is a symlink", path.display());
                 } else {
-                    bail!("Failed to access path {path_fmt}");
+                    bail!("Failed to access path {}", path.display());
                 }
             }
         }
