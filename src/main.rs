@@ -124,17 +124,15 @@ fn check_if_dir(path: &Path) -> Result<()> {
             return Ok(());
         }
         false => {
-            let file_type = {
-                match retry_on_intr(|| lstat(path)) {
-                    Ok(md) => FileType::from_raw_mode(md.st_mode),
-                    Err(Errno::NOENT) => {
-                        bail!("Path {} does not exist", path.display());
-                    }
-                    Err(_) => {
-                        bail!("Failed to stat {}", path.display());
-                    }
+            let file_type = loop {
+                match lstat(path) {
+                    Ok(md) => break FileType::from_raw_mode(md.st_mode),
+                    Err(Errno::INTR) => continue,
+                    Err(Errno::NOENT) => bail!("Path {} does not exist", path.display()),
+                    Err(_) => bail!("Failed to stat {}", path.display()),
                 }
             };
+
             if file_type.is_dir() {
                 bail!("Failed to read directory at path {}", path.display());
             } else if file_type.is_file() {
