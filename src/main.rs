@@ -110,6 +110,30 @@ fn get_inode(path: &Path) -> Result<u64> {
 
 // Checks if a path is a directory
 fn check_if_dir(path: &Path) -> Result<()> {
+    let flags: OFlags = OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
+    let mode: Mode = Mode::empty();
+
+    let (fd, success) = loop {
+        match open(path, flags, mode) {
+            Ok(_) => return Ok(()),
+            Err(Errno::INTR) => continue,
+            Err(_) => {
+                
+            },
+        }
+    }
+
+    let (fd, success) = loop {
+        match open(
+            path,
+            OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+            Mode::empty(),
+        ) {
+            Ok(_) => todo!(),
+            Err(_) => todo!(),
+        }
+    };
+
     let success = retry_on_intr(|| {
         open(
             path,
