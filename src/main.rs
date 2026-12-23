@@ -2,11 +2,9 @@ use anyhow::{Context, Result, bail};
 use rustix::fs::{FileType, Mode, OFlags, lstat, open};
 use rustix::io::{Errno, retry_on_intr};
 use std::{
-    collections::HashSet,
     env::args_os,
-    ffi::{OsStr, OsString},
+    ffi::OsString,
     path::{Component, Path, PathBuf},
-    sync::Arc,
 };
 
 fn main() -> Result<()> {
