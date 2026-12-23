@@ -140,5 +140,5 @@ fn check_if_dir(path: &Path) -> Result<()> {
                 }
             }
         }
-    };
+    }
 }
