@@ -113,61 +113,32 @@ fn check_if_dir(path: &Path) -> Result<()> {
     let flags: OFlags = OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
     let mode: Mode = Mode::empty();
 
-    let (fd, success) = loop {
+    loop {
         match open(path, flags, mode) {
             Ok(_) => return Ok(()),
             Err(Errno::INTR) => continue,
             Err(_) => {
-                
-            },
-        }
-    }
+                let path_fmt = path.display();
 
-    let (fd, success) = loop {
-        match open(
-            path,
-            OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
-            Mode::empty(),
-        ) {
-            Ok(_) => todo!(),
-            Err(_) => todo!(),
-        }
-    };
+                let file_type = loop {
+                    match lstat(path) {
+                        Ok(md) => break FileType::from_raw_mode(md.st_mode),
+                        Err(Errno::INTR) => continue,
+                        Err(Errno::NOENT) => bail!("Path {path_fmt} does not exist"),
+                        Err(_) => bail!("Failed to stat {path_fmt}"),
+                    }
+                };
 
-    let success = retry_on_intr(|| {
-        open(
-            path,
-            OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
-            Mode::empty(),
-        )
-    })
-    .is_ok();
-
-    match success {
-        true => {
-            return Ok(());
-        }
-        false => {
-            let path_str = path.display().to_string();
-
-            let file_type = loop {
-                match lstat(path) {
-                    Ok(md) => break FileType::from_raw_mode(md.st_mode),
-                    Err(Errno::INTR) => continue,
-                    Err(Errno::NOENT) => bail!("Path {path_str} does not exist"),
-                    Err(_) => bail!("Failed to stat {path_str}"),
+                if file_type.is_dir() {
+                    bail!("Failed to read directory at path {path_fmt}");
+                } else if file_type.is_file() {
+                    bail!("Path {path_fmt} is a file");
+                } else if file_type.is_symlink() {
+                    bail!("Path {path_fmt} is a symlink");
+                } else {
+                    bail!("Failed to access path {path_fmt}");
                 }
-            };
-
-            if file_type.is_dir() {
-                bail!("Failed to read directory at path {path_str}");
-            } else if file_type.is_file() {
-                bail!("Path {path_str} is a file");
-            } else if file_type.is_symlink() {
-                bail!("Path {path_str} is a symlink");
-            } else {
-                bail!("Failed to access path {path_str}");
             }
         }
-    }
+    };
 }
